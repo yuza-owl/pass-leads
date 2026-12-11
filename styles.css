@@ -147,7 +147,7 @@ details[open] summary::after { content: '−'; }
 .signup-form button:disabled { cursor: default; }
 .signup-status { margin: .65rem 0 0; font-size: .875rem; }
 .terms { font-size: .875rem; margin: .8rem 0 0; }
-.footer-row { min-height: 6rem; flex-wrap: wrap; justify-content: flex-start; gap: 1.5rem; padding-block: 1rem; }
+.footer-row { min-height: 6rem; flex-wrap: wrap; justify-content: flex-end; gap: 1.5rem; padding-block: 1rem; }
 .footer-row .brand { margin-right: auto; }
 .footer-row > a:not(.brand) { padding: .5rem .8rem; border-radius: 100vmax; background: var(--paper); }
 @media (prefers-reduced-motion: no-preference) {
@@ -172,6 +172,7 @@ details[open] summary::after { content: '−'; }
 }
 @media (max-width: 40rem) {
   .wrap { width: min(100% - 2rem, 72rem); }
+  .footer-row { gap: .75rem; }
   .header-row { min-height: 4.25rem; }
   .site-header nav { display: none; }
   .hero-grid, .faq-grid, .signup-grid { grid-template-columns: 1fr; }

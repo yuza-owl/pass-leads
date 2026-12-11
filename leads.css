@@ -18,7 +18,8 @@
 .offer { color: var(--paper); }
 .offer h2 { max-width: 18ch; margin-bottom: 1rem; }
 .offer p { margin-bottom: .55rem; }
-.offer .button, #como-funciona .button { margin-top: 1.35rem; background: var(--paper); color: #075b52; }
+.offer .button { margin-top: 1.35rem; background: var(--paper); color: #075b52; }
+#como-funciona .button { margin-top: 1.35rem; }
 
 .course-grid, .format-grid, .campus-grid {
   display: grid;
@@ -26,7 +27,7 @@
   margin: 1.75rem 0 0;
 }
 .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-.course-grid details, .format-grid article, .campus-grid > div {
+.course-grid details, .campus-grid > div {
   border-radius: .85rem;
   background: #f0f0ee;
   padding: 1rem 1.2rem;
@@ -36,12 +37,25 @@
 .course-grid p, .format-grid p { color: #595959; margin: .65rem 0 0; padding-right: 0; }
 .course-note { margin: 1rem 0; color: #595959; }
 .format-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: left; }
-.format-grid article { background: var(--paper); }
+.format-grid article {
+  background: var(--paper);
+  border-radius: .85rem;
+  overflow: hidden;
+}
+.format-grid img, .steps img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.format-grid .card-photo-top, .steps .card-photo-top { object-position: center 25%; }
+.format-grid article > div, .steps li > div { padding: 1rem 1.2rem; }
 .campus-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .campus-grid div:first-child { grid-column: 1 / -1; }
 .campus-grid dd { margin: .5rem 0 0; line-height: 1.55; color: #595959; }
 
-#como-funciona .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#como-funciona .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: left; }
+#como-funciona .steps li { padding: 0; overflow: hidden; }
 .steps h3 { color: #157d74; }
 .steps p { margin: .65rem 0 0; }
 .signup-copy .terms { max-width: 52ch; }
@@ -49,7 +63,6 @@
 @media (max-width: 40rem) {
   .format-grid, #como-funciona .steps { grid-template-columns: 1fr; }
   .campus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #como-funciona .steps li { padding: 1rem; }
 }
 @media (max-width: 28rem) {
   .course-grid { grid-template-columns: 1fr; }
